@@ -1,0 +1,28 @@
+{
+  "name": "nextnstream-ui-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace of @cicco94/nextnstream-ui, the shared design library of NextNStream",
+  "scripts": {
+    "ng": "ng",
+    "build": "ng build ui",
+    "test": "ng test ui --watch=false"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/common": "~22.3.0",
+    "@angular/compiler": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.0",
+    "@angular/core": "~22.3.0",
+    "@angular/platform-browser": "~22.3.0",
+    "jsdom": "^27.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0",
+    "typescript": "~6.0.0",
+    "vitest": "^4.0.8"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  }
+}

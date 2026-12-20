@@ -1,0 +1,14 @@
+/*
+ * Base page styles of NextNStream: tokens + the minimal reset every page needs.
+ * In angular.json "styles": "node_modules/@cicco94/nextnstream-ui/styles/base.css"
+ */
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  font-family: var(--nns-font);
+  color: var(--nns-text);
+  background: var(--nns-bg);
+}

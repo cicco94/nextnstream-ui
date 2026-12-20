@@ -1,0 +1,26 @@
+{
+  "name": "@cicco94/nextnstream-ui",
+  "version": "1.0.0",
+  "description": "Shared design of NextNStream: design tokens, base styles and Angular components used by the shell and every micro-frontend",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cicco94/nextnstream-ui.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.0"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

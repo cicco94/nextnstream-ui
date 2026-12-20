@@ -1,0 +1,49 @@
+# Publishes a new version of @cicco94/nextnstream-ui to GitHub Packages
+# when a tag like v1.2.0 is pushed (the tag must match "version" in projects/ui/package.json).
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@cicco94'
+
+      - name: Check that the tag matches the version
+        run: |
+          VERSION=$(node -p "require('./projects/ui/package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $VERSION in projects/ui/package.json"; exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build the library
+        run: npm run build
+
+      - name: Publish
+        working-directory: dist/ui
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
